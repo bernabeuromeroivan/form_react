@@ -2,6 +2,7 @@ import './App.css';
 import { useState } from 'react';
 import { ListaAlumnos } from './components/ListaAlumnos.jsx';
 import { SelectorGrupo } from './components/SelectorGrupo.jsx';
+import { v4 as uuidv4 } from 'uuid';
 
 export const alumnosIniciales = [
   {
@@ -121,11 +122,37 @@ function App() {
     const nuevaLista = listaAlumnos.filter((alumno) => alumno.id !== id);
     setListaAlumnos(nuevaLista);
   }
+
+  function añadirAlumno() {
+
+    const nombreCompleto = document.querySelector("#nombreApe");
+    const imagen = document.querySelector("#img");
+
+    const [nombre, restoApellidos] = nombreCompleto;
+
+    const nuevoAlumno = {
+      id: uuidv4(),
+      nombre: nombre,
+      apellidos: restoApellidos,
+      urlImagen: imagen,
+      grupo: grupo
+    };
+
+    setListaAlumnos([listaAlumnos, nuevoAlumno]);
+  }
+
   const alumnosFiltrados = listaAlumnos.filter((alumno) => alumno.grupo === grupo);
 
   return (
     <div>
       <h1>{grupo}</h1>
+      <form action="">
+        <label htmlFor="">Imagen: </label>
+        <input type="url" id='img'/>
+        <label htmlFor="">Nombre: </label>
+        <input type="text" id='nombreApe'/>
+      </form>
+      <button onClick={() => añadirAlumno()}>Añadir</button>
       <SelectorGrupo grupo={grupo} setGrupo={setGrupo} />
       <button onClick={() => console.log("Hola Caracola")}>Hola</button>
       <ListaAlumnos alumnos={alumnosFiltrados} eliminarAlumno={eliminarAlumno} />
